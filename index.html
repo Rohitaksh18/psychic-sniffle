@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rungta International Skills University | Interactive Portal</title>
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <span class="logo-text">R</span>
+                </div>
+                <div class="brand-name">
+                    <h2>RUNGTA</h2>
+                    <span class="brand-sub">Skills University</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item active" data-tab="program-finder">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Program Finder</span>
+                    </li>
+                    <li class="menu-item" data-tab="scholarship-estimator">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>REST Calculator</span>
+                    </li>
+                    <li class="menu-item" data-tab="placement-dashboard">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Placement Analytics</span>
+                    </li>
+                    <li class="menu-item" data-tab="virtual-tour">
+                        <i class="fa-solid fa-street-view"></i>
+                        <span>Virtual Tour</span>
+                    </li>
+                    <li class="menu-item" data-tab="admission-form">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span>Admissions Form</span>
+                    </li>
+                    <li class="menu-item" data-tab="hostel-life">
+                        <i class="fa-solid fa-hotel"></i>
+                        <span>Hostel & Campus Life</span>
+                    </li>
+                    <li class="menu-item" data-tab="prospectus-generator">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Custom Prospectus</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="theme-toggle-btn">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>Light Mode</span>
+                </button>
+                <div class="user-badge">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <div class="user-text">
+                        <span>Admissions Portal</span>
+                        <span class="user-status">Live Session</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-nav">
+                <div class="nav-left">
+                    <button class="mobile-menu-toggle" id="mobile-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Program Finder</h1>
+                </div>
+                <div class="nav-right">
+                    <div class="badge-accent">
+                        <i class="fa-solid fa-award"></i>
+                        <span>NAAC A Grade & NIRF Ranked</span>
+                    </div>
+                    <a href="https://admission.rungta.ac.in/" target="_blank" class="btn-primary">
+                        <span>Apply Now 2026</span>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Tab views wrapper -->
+            <div class="tab-wrapper">
+                
+                <!-- TAB 1: PROGRAM FINDER -->
+                <section class="tab-view active" id="program-finder-view">
+                    <div class="view-intro">
+                        <p>Discover your future. Filter through our industry-immersive, skill-integrated degree programs aligned with the National Education Policy (NEP 2020).</p>
+                    </div>
+                    
+                    <!-- Filtering controls -->
+                    <div class="filter-card glass-card">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="program-search" placeholder="Search by program name, keywords (e.g. AI, Cyber, Pharmacy)...">
+                        </div>
+                        <div class="dropdown-filters">
+                            <div class="filter-group">
+                                <label for="filter-school">School / Stream</label>
+                                <select id="filter-school">
+                                    <option value="all">All Schools</option>
+                                    <option value="cse">Computer Science & IT</option>
+                                    <option value="engineering">Engineering & Technology</option>
+                                    <option value="pharmacy">Pharmacy</option>
+                                    <option value="management">Management & Commerce</option>
+                                    <option value="lifesciences">Life Sciences</option>
+                                    <option value="law">Law</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-level">Degree Level</label>
+                                <select id="filter-level">
+                                    <option value="all">All Levels</option>
+                                    <option value="ug">Undergraduate (UG)</option>
+                                    <option value="pg">Postgraduate (PG)</option>
+                                    <option value="diploma">Diploma</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program Grid -->
+                    <div class="programs-container">
+                        <div class="programs-count" id="programs-count-label">Showing 12 programs</div>
+                        <div class="programs-grid" id="programs-grid">
+                            <!-- Injected dynamically by app.js -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: SCHOLARSHIP ESTIMATOR -->
+                <section class="tab-view" id="scholarship-estimator-view">
+                    <div class="view-intro">
+                        <p>Calculate your estimated scholarship eligibility for the **Rungta Entrance Scholarship Test (REST)** based on your academic credentials.</p>
+                    </div>
+
+                    <div class="estimator-grid">
+                        <!-- Inputs Card -->
+                        <div class="glass-card form-card">
+                            <h3>Eligibility Criteria</h3>
+                            <div class="form-group">
+                                <label for="calc-school">Choose Your Desired Stream</label>
+                                <select id="calc-school">
+                                    <option value="cse" data-fee="75000">B.Tech - Computer Science & Engineering</option>
+                                    <option value="pharmacy" data-fee="85000">B.Pharm - Pharmacy</option>
+                                    <option value="management" data-fee="65000">MBA - Management</option>
+                                    <option value="bca" data-fee="45000">BCA - Computer Applications</option>
+                                    <option value="law" data-fee="55000">LL.B - Law</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="slider-label">
+                                    <label for="marks-range">Academic Marks (12th Board / Graduation %)</label>
+                                    <span class="slider-value" id="marks-value">85%</span>
+                                </div>
+                                <input type="range" id="marks-range" min="50" max="100" value="85" step="1" class="slider-input">
+                                <div class="slider-ticks">
+                                    <span>50%</span>
+                                    <span>75%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="slider-label">
+                                    <label for="rest-range">Estimated REST / JEE / Entrance Percentile</label>
+                                    <span class="slider-value" id="rest-value">80</span>
+                                </div>
+                                <input type="range" id="rest-range" min="50" max="100" value="80" step="1" class="slider-input">
+                                <div class="slider-ticks">
+                                    <span>50 Percentile</span>
+                                    <span>75 Percentile</span>
+                                    <span>100 Percentile</span>
+                                </div>
+                            </div>
+                            
+                            <div class="calculator-disclaimer">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>Estimations are tentative. The official scholarship slab will be calculated post-REST results.</span>
+                            </div>
+                        </div>
+
+                        <!-- Results Card -->
+                        <div class="glass-card result-display-card">
+                            <div class="result-header">
+                                <span>SCHOLARSHIP ESTIMATOR</span>
+                                <h2 id="scholarship-bracket-title">Gold Medal Bracket</h2>
+                            </div>
+                            
+                            <div class="scholarship-badge-container">
+                                <div class="large-badge">
+                                    <span class="badge-num" id="scholarship-percentage">50%</span>
+                                    <span class="badge-txt">Tuition Fee Waiver</span>
+                                </div>
+                            </div>
+
+                            <div class="fee-breakdown">
+                                <div class="breakdown-row">
+                                    <span>Standard Fee (Per Sem)</span>
+                                    <span id="fee-standard">₹75,000</span>
+                                </div>
+                                <div class="breakdown-row discount">
+                                    <span>Scholarship Deduction</span>
+                                    <span id="fee-deduction">-₹37,500</span>
+                                </div>
+                                <hr class="divider">
+                                <div class="breakdown-row total">
+                                    <span>Net Fee (Per Sem)</span>
+                                    <span id="fee-net">₹37,500</span>
+                                </div>
+                            </div>
+
+                            <div class="result-ctas">
+                                <a href="https://admission.rungta.ac.in/" target="_blank" class="btn-primary btn-block">
+                                    <span>Register for REST 2026</span>
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: PLACEMENT DASHBOARD -->
+                <section class="tab-view" id="placement-dashboard-view">
+                    <div class="view-intro">
+                        <p>Track the placement milestones of Rungta Group. Explore packages, recruitment statistics, and searchable alumni achievements.</p>
+                    </div>
+
+                    <!-- Metric Grid -->
+                    <div class="metric-grid">
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon package-high"><i class="fa-solid fa-fire"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-val">48.0 LPA</span>
+                                <span class="metric-desc">Highest Package</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon package-avg"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-val">6.5 LPA</span>
+                                <span class="metric-desc">Average Package</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon offers-count"><i class="fa-solid fa-user-check"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-val">2,500+</span>
+                                <span class="metric-desc">Offers (Class of 2025)</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-icon recruiters-count"><i class="fa-solid fa-building"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-val">150+</span>
+                                <span class="metric-desc">Recruiting Companies</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts and Recruiter Highlights -->
+                    <div class="placements-analytics-grid">
+                        <!-- Placements chart SVG -->
+                        <div class="glass-card chart-card">
+                            <h3>Placement Statistics (Last 5 Years)</h3>
+                            <div class="chart-container">
+                                <!-- Modern custom SVG Chart -->
+                                <svg class="placement-svg-chart" viewBox="0 0 500 240">
+                                    <!-- Grid lines -->
+                                    <line x1="40" y1="30" x2="480" y2="30" stroke="rgba(255,255,255,0.05)" />
+                                    <line x1="40" y1="80" x2="480" y2="80" stroke="rgba(255,255,255,0.05)" />
+                                    <line x1="40" y1="130" x2="480" y2="130" stroke="rgba(255,255,255,0.05)" />
+                                    <line x1="40" y1="180" x2="480" y2="180" stroke="rgba(255,255,255,0.05)" />
+                                    
+                                    <!-- Axes -->
+                                    <line x1="40" y1="20" x2="40" y2="185" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+                                    <line x1="40" y1="185" x2="485" y2="185" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+                                    
+                                    <!-- Y-Axis Labels -->
+                                    <text x="15" y="35" class="chart-text">3000</text>
+                                    <text x="15" y="85" class="chart-text">2000</text>
+                                    <text x="15" y="135" class="chart-text">1000</text>
+                                    <text x="25" y="185" class="chart-text">0</text>
+                                    
+                                    <!-- Bars for Offer Counts -->
+                                    <rect x="75" y="120" width="30" height="65" fill="#780A0B" rx="3" opacity="0.6"/>
+                                    <rect x="155" y="105" width="30" height="80" fill="#780A0B" rx="3" opacity="0.7"/>
+                                    <rect x="235" y="80" width="30" height="105" fill="#780A0B" rx="3" opacity="0.8"/>
+                                    <rect x="315" y="55" width="30" height="130" fill="#780A0B" rx="3" opacity="0.9"/>
+                                    <rect x="395" y="35" width="30" height="150" fill="#780A0B" rx="3"/>
+                                    
+                                    <!-- Line chart for Average Package -->
+                                    <path d="M90,140 L170,125 L250,105 L330,85 L410,55" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+                                    
+                                    <!-- Data Dots for Line Chart -->
+                                    <circle cx="90" cy="140" r="5" fill="#D4AF37" class="chart-dot" data-val="4.2 LPA"/>
+                                    <circle cx="170" cy="125" r="5" fill="#D4AF37" class="chart-dot" data-val="4.8 LPA"/>
+                                    <circle cx="250" cy="105" r="5" fill="#D4AF37" class="chart-dot" data-val="5.2 LPA"/>
+                                    <circle cx="330" cy="85" r="5" fill="#D4AF37" class="chart-dot" data-val="5.9 LPA"/>
+                                    <circle cx="410" cy="55" r="5" fill="#D4AF37" class="chart-dot" data-val="6.5 LPA"/>
+                                    
+                                    <!-- X-Axis Labels -->
+                                    <text x="80" y="205" class="chart-text">2021</text>
+                                    <text x="160" y="205" class="chart-text">2022</text>
+                                    <text x="240" y="205" class="chart-text">2023</text>
+                                    <text x="320" y="205" class="chart-text">2024</text>
+                                    <text x="400" y="205" class="chart-text">2025</text>
+                                    
+                                    <!-- Legend -->
+                                    <rect x="110" y="220" width="12" height="12" fill="#780A0B" rx="2" />
+                                    <text x="130" y="231" class="chart-legend">Offers Count</text>
+                                    
+                                    <line x1="280" y1="226" x2="300" y2="226" stroke="#D4AF37" stroke-width="3" />
+                                    <text x="310" y="231" class="chart-legend">Avg Package (LPA)</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Recruiter logos loop -->
+                        <div class="glass-card recruiters-card">
+                            <h3>Key Recruitment Partners</h3>
+                            <div class="recruiters-scroller">
+                                <div class="recruiter-track">
+                                    <div class="recruiter-logo"><i class="fa-brands fa-microsoft"></i><span>Microsoft</span></div>
+                                    <div class="recruiter-logo"><i class="fa-brands fa-amazon"></i><span>Amazon</span></div>
+                                    <div class="recruiter-logo"><i class="fa-brands fa-google"></i><span>Google</span></div>
+                                    <div class="recruiter-logo"><i class="fa-solid fa-industry"></i><span>Tech Mahindra</span></div>
+                                    <div class="recruiter-logo"><i class="fa-solid fa-car"></i><span>Royal Enfield</span></div>
+                                    <div class="recruiter-logo"><i class="fa-solid fa-circle-nodes"></i><span>Wipro</span></div>
+                                    <div class="recruiter-logo"><i class="fa-solid fa-laptop-code"></i><span>Cognizant</span></div>
+                                    <div class="recruiter-logo"><i class="fa-brands fa-ibm"></i><span>IBM</span></div>
+                                </div>
+                            </div>
+                            <div class="placement-notice">
+                                <p>"Our placement cell operates 365 days a year to prepare students with industry-certified skillsets matching corporate mandates."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Searchable placements table -->
+                    <div class="glass-card table-card">
+                        <div class="table-header">
+                            <h3>Alumni Placement Registry</h3>
+                            <div class="table-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="placement-search" placeholder="Search by student name, company, or course...">
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="placement-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Course/Branch</th>
+                                        <th>Recruiting Company</th>
+                                        <th>Package</th>
+                                        <th>Year</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="placement-table-body">
+                                    <!-- Injected dynamically by app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: VIRTUAL TOUR -->
+                <section class="tab-view" id="virtual-tour-view">
+                    <div class="view-intro">
+                        <p>Explore the 70-acre campus of Rungta University virtual spaces. Click on interactive hotspots to reveal details of our state-of-the-art facilities.</p>
+                    </div>
+
+                    <div class="tour-layout">
+                        <!-- Navigation list of scenes -->
+                        <div class="tour-scenes">
+                            <div class="scene-item active" data-scene="main">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span>Main Campus Facade</span>
+                            </div>
+                            <div class="scene-item" data-scene="library">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Central Library</span>
+                            </div>
+                            <div class="scene-item" data-scene="lab">
+                                <i class="fa-solid fa-flask"></i>
+                                <span>Robotics & Research Lab</span>
+                            </div>
+                        </div>
+
+                        <!-- Virtual Tour Viewport -->
+                        <div class="tour-viewport-container">
+                            <div class="tour-viewport" id="tour-viewport">
+                                <!-- Scene Image -->
+                                <img src="assets/campus_main.jpg" id="scene-image" alt="Rungta University Campus Facade" class="scene-img">
+                                
+                                <!-- Hotspot Elements overlays -->
+                                <div class="hotspot" style="top: 35%; left: 45%;" data-title="Admin & Academic Block" data-desc="The main structural administrative hub, hosting engineering classes and smart projection lecture halls.">
+                                    <div class="hotspot-pin"></div>
+                                </div>
+                                
+                                <div class="hotspot" style="top: 60%; left: 65%;" data-title="RuBI Incubator Center" data-desc="Rungta Business Incubator (RuBI) is a startup launchpad supporting over 20+ student ventures with funding and workspace.">
+                                    <div class="hotspot-pin"></div>
+                                </div>
+                                
+                                <div class="hotspot" style="top: 50%; left: 20%;" data-title="IDEA Lab Center" data-desc="AICTE sponsored state-of-the-art laboratory for laser cutting, 3D printing, and microcontroller prototyping.">
+                                    <div class="hotspot-pin"></div>
+                                </div>
+                            </div>
+
+                            <!-- Hotspot Details overlay card -->
+                            <div class="hotspot-card-overlay glass-card" id="hotspot-card">
+                                <button class="close-btn" id="close-hotspot-btn">&times;</button>
+                                <h4 id="hotspot-title">Main Gate & Facade</h4>
+                                <p id="hotspot-desc">Hover over hotspots pinned around the campus locations to explore key facility details.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: MULTI-STEP ADMISSION FORM -->
+                <section class="tab-view" id="admission-form-view">
+                    <div class="view-intro">
+                        <p>Fill out our digital application form. Experience a frictionless, multi-step online enrollment journey.</p>
+                    </div>
+
+                    <div class="glass-card form-progress-card">
+                        <div class="stepper">
+                            <div class="step-node active" id="step-node-1">
+                                <span class="step-num">1</span>
+                                <span class="step-label">Personal Info</span>
+                            </div>
+                            <div class="step-line" id="step-line-1"></div>
+                            <div class="step-node" id="step-node-2">
+                                <span class="step-num">2</span>
+                                <span class="step-label">Academics</span>
+                            </div>
+                            <div class="step-line" id="step-line-2"></div>
+                            <div class="step-node" id="step-node-3">
+                                <span class="step-num">3</span>
+                                <span class="step-label">Review & Submit</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 1 Pane -->
+                        <div class="step-pane active" id="step-pane-1">
+                            <h3 class="pane-title">Personal Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="form-name">Full Name *</label>
+                                    <input type="text" id="form-name" placeholder="Enter your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">Email Address *</label>
+                                    <input type="email" id="form-email" placeholder="name@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-phone">Mobile Number *</label>
+                                    <input type="tel" id="form-phone" placeholder="10-digit mobile number">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-state">Select State *</label>
+                                    <select id="form-state">
+                                        <option value="">-- Select State --</option>
+                                        <option value="chhattisgarh">Chhattisgarh</option>
+                                        <option value="madhya-pradesh">Madhya Pradesh</option>
+                                        <option value="odisha">Odisha</option>
+                                        <option value="bihar">Bihar</option>
+                                        <option value="other">Other State</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pane-actions">
+                                <button class="btn-primary" id="btn-next-1">
+                                    <span>Continue</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 Pane -->
+                        <div class="step-pane" id="step-pane-2">
+                            <h3 class="pane-title">Academic & Program Choice</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="form-program">Select Preferred Program *</label>
+                                    <select id="form-program">
+                                        <option value="">-- Choose Program --</option>
+                                        <option value="B.Tech CSE">B.Tech in Computer Science & Engineering</option>
+                                        <option value="B.Pharm">B.Pharm - Pharmacy</option>
+                                        <option value="MBA">MBA - Management</option>
+                                        <option value="BCA">BCA - Computer Applications</option>
+                                        <option value="LL.B">LL.B - Law</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-marks-12">12th Board Score (Percentage) *</label>
+                                    <input type="number" id="form-marks-12" min="50" max="100" placeholder="e.g. 85">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-school-name">Last Attended School *</label>
+                                    <input type="text" id="form-school-name" placeholder="Name of school/college">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-category">Social Category *</label>
+                                    <select id="form-category">
+                                        <option value="General">General</option>
+                                        <option value="OBC">OBC</option>
+                                        <option value="SC">SC</option>
+                                        <option value="ST">ST</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pane-actions">
+                                <button class="btn-details" id="btn-prev-2">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    <span>Back</span>
+                                </button>
+                                <button class="btn-primary" id="btn-next-2">
+                                    <span>Continue</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 Pane -->
+                        <div class="step-pane" id="step-pane-3">
+                            <h3 class="pane-title">Review & Submit Application</h3>
+                            <div class="review-details glass-card" style="margin-bottom: 25px; background: rgba(0,0,0,0.1);">
+                                <div class="review-row"><strong>Name:</strong> <span id="rev-name">-</span></div>
+                                <div class="review-row"><strong>Email:</strong> <span id="rev-email">-</span></div>
+                                <div class="review-row"><strong>Mobile:</strong> <span id="rev-phone">-</span></div>
+                                <div class="review-row"><strong>State:</strong> <span id="rev-state">-</span></div>
+                                <div class="review-row"><strong>Preferred Program:</strong> <span id="rev-program">-</span></div>
+                                <div class="review-row"><strong>12th Board Score:</strong> <span id="rev-marks">-</span></div>
+                            </div>
+
+                            <div class="admission-declaration">
+                                <label style="display: flex; gap: 10px; font-weight: normal; cursor: pointer;">
+                                    <input type="checkbox" id="form-declare" style="margin-top: 3px;">
+                                    <span>I declare that the information provided above is correct to the best of my knowledge.</span>
+                                </label>
+                            </div>
+
+                            <div class="pane-actions" style="margin-top: 25px;">
+                                <button class="btn-details" id="btn-prev-3">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    <span>Back</span>
+                                </button>
+                                <button class="btn-primary" id="btn-submit-form" disabled>
+                                    <span>Submit Application</span>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: CAMPUS LIFE & HOSTEL SHOWCASE -->
+                <section class="tab-view" id="hostel-life-view">
+                    <div class="view-intro">
+                        <p>Explore our premium hostel structures and campus dining services. Calculate custom boarding fees based on room choices.</p>
+                    </div>
+
+                    <div class="hostel-grid">
+                        <!-- Left pane: Selection -->
+                        <div class="hostel-options">
+                            <h3>Choose Room Type</h3>
+                            <div class="room-selector-grid">
+                                <div class="room-card glass-card active" data-type="ac-single" data-price="95000">
+                                    <div class="room-icon"><i class="fa-solid fa-person-shelter"></i></div>
+                                    <div class="room-details">
+                                        <h4>AC Room (Single Sharing)</h4>
+                                        <p>Individual desk, attached washroom, study table, balcony.</p>
+                                        <span class="room-price">₹95,000 / Sem</span>
+                                    </div>
+                                </div>
+                                <div class="room-card glass-card" data-type="ac-double" data-price="75000">
+                                    <div class="room-icon"><i class="fa-solid fa-people-roof"></i></div>
+                                    <div class="room-details">
+                                        <h4>AC Room (Double Sharing)</h4>
+                                        <p>Shared room with one batchmate, modern furniture, study desks.</p>
+                                        <span class="room-price">₹75,000 / Sem</span>
+                                    </div>
+                                </div>
+                                <div class="room-card glass-card" data-type="nonac-double" data-price="55000">
+                                    <div class="room-icon"><i class="fa-solid fa-bed"></i></div>
+                                    <div class="room-details">
+                                        <h4>Non-AC (Double Sharing)</h4>
+                                        <p>Well-ventilated sharing room, attached cupboards, common washrooms.</p>
+                                        <span class="room-price">₹55,000 / Sem</span>
+                                    </div>
+                                </div>
+                                <div class="room-card glass-card" data-type="nonac-triple" data-price="45000">
+                                    <div class="room-icon"><i class="fa-solid fa-users"></i></div>
+                                    <div class="room-details">
+                                        <h4>Non-AC (Triple Sharing)</h4>
+                                        <p>Spacious triple shared layout, individual cupboards, common washrooms.</p>
+                                        <span class="room-price">₹45,000 / Sem</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right pane: Fee & Dining Details -->
+                        <div class="hostel-details-pane">
+                            <!-- Boarding Calculator -->
+                            <div class="glass-card boarding-calc-card" style="margin-bottom: 25px;">
+                                <h3>Estimated Boarding Fee</h3>
+                                <div class="fee-display-row">
+                                    <span>Selected: <strong id="boarding-type-text">AC Room (Single Sharing)</strong></span>
+                                </div>
+                                <div class="fee-breakdown" style="margin-top: 15px;">
+                                    <div class="breakdown-row">
+                                        <span>Room Rent & Utilities</span>
+                                        <span id="hostel-base-fee">₹95,000</span>
+                                    </div>
+                                    <div class="breakdown-row">
+                                        <span>4-Meals Mess Charges (Included)</span>
+                                        <span>₹0</span>
+                                    </div>
+                                    <hr class="divider">
+                                    <div class="breakdown-row total">
+                                        <span>Total Boarding Fee (Per Sem)</span>
+                                        <span id="hostel-total-fee">₹95,000</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary btn-block" onclick="alert('Virtual Booking Confirmed! Our boarding office will contact you.')">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Reserve Virtual Bed</span>
+                                </button>
+                            </div>
+
+                            <!-- Weekly Dining Menu Switcher -->
+                            <div class="glass-card dining-menu-card">
+                                <div class="menu-header">
+                                    <h3>Weekly Mess Menu</h3>
+                                    <select id="dining-day-select">
+                                        <option value="monday">Monday</option>
+                                        <option value="tuesday">Tuesday</option>
+                                        <option value="wednesday">Wednesday</option>
+                                        <option value="thursday">Thursday</option>
+                                        <option value="friday">Friday</option>
+                                    </select>
+                                </div>
+                                <div class="meals-list" id="mess-meals-container">
+                                    <!-- Injected dynamically by app.js -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 7: DYNAMIC PROSPECTUS GENERATOR -->
+                <section class="tab-view" id="prospectus-generator-view">
+                    <div class="view-intro">
+                        <p>Generate a customized informational booklet summarizing course pathways, career outcomes, and clubs matching your personal interest selections.</p>
+                    </div>
+
+                    <div class="prospectus-grid">
+                        <!-- Inputs Panel -->
+                        <div class="glass-card info-inputs-card">
+                            <h3>Prospectus Details</h3>
+                            <div class="form-group">
+                                <label for="prop-name">Your Full Name</label>
+                                <input type="text" id="prop-name" value="Future Leader" placeholder="Enter name">
+                            </div>
+                            <div class="form-group">
+                                <label for="prop-school">Core Study Area</label>
+                                <select id="prop-school">
+                                    <option value="cse">Computer Science & IT (Cloud, AI/ML, Programming)</option>
+                                    <option value="pharmacy">Pharmacy & Clinical Research</option>
+                                    <option value="management">Management, Analytics & Commerce</option>
+                                    <option value="law">Jurisprudence & Corporate Law</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prop-hobby">Extracurricular Interest</label>
+                                <select id="prop-hobby">
+                                    <option value="coding">Coding Ecosystem & Hackathons</option>
+                                    <option value="innovation">RuBI Business Incubator (Startups)</option>
+                                    <option value="cultural">RSDC Cultural Clubs (Music, Dance, Theater)</option>
+                                    <option value="sports">Sports Clubs & Athletic Events</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary btn-block" id="btn-generate-prospectus">
+                                <i class="fa-solid fa-gears"></i>
+                                <span>Generate Custom Prospectus</span>
+                            </button>
+                        </div>
+
+                        <!-- Preview Panel -->
+                        <div class="prospectus-preview-panel glass-card" id="prospectus-preview">
+                            <!-- Injected dynamically by app.js -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Floating AI Chatbot Concierge Interface -->
+        <div class="chatbot-floating-wrapper" id="chatbot-wrapper">
+            <button class="chatbot-toggle-btn" id="chatbot-toggle">
+                <i class="fa-solid fa-comments"></i>
+                <span class="chat-badge">Online</span>
+            </button>
+
+            <!-- Chat panel drawer -->
+            <div class="chatbot-drawer glass-card" id="chatbot-drawer">
+                <div class="chatbot-header">
+                    <div class="bot-info">
+                        <div class="bot-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="bot-status">
+                            <h4>RU Admissions AI</h4>
+                            <span>Typically replies instantly</span>
+                        </div>
+                    </div>
+                    <button class="close-chat" id="close-chat-btn">&times;</button>
+                </div>
+                
+                <div class="chatbot-messages" id="chat-messages-container">
+                    <div class="msg bot-msg">
+                        <p>Welcome to Rungta University! 👋 I am your Admissions AI assistant. How can I help you choose the right course or navigate the REST exam application today?</p>
+                    </div>
+                </div>
+
+                <div class="chat-suggestion-chips" id="suggestion-chips">
+                    <button class="chip" data-question="What are B.Tech CSE placements like?">CSE Placements</button>
+                    <button class="chip" data-question="What is the fee for MBA program?">MBA Fees</button>
+                    <button class="chip" data-question="How does REST scholarship work?">REST Scholarship</button>
+                    <button class="chip" data-question="What are Pharmacy course eligibility?">Pharmacy Courses</button>
+                </div>
+
+                <div class="chatbot-input-area">
+                    <input type="text" id="chat-input" placeholder="Type a message or click a suggestion chip...">
+                    <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Core logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
